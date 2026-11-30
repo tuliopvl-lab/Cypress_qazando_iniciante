@@ -1,0 +1,104 @@
+cypress_praticando - Novo projeto - 29/10/2026 no material gravado trilha cypress Praticando.
+
+1 - Criar a nova Pasta dentro do NTB.
+2 - Clicar na pasta e iniciar o terminal
+3 - no terminal executar os comandos seguintes:
+    3.1 npm init -y   (vai criar a pKg json)
+    3.2  code .
+    3.3 npm install cypress
+    3.4 npx cypress intall --force
+    3.5 npx cypress open
+4 - seleciona o navegador e clica em iniciar
+5 - volta ao vscode e nele cria as pastas
+6 - Dentro da raiz da pasta do projeto
+    cria new folder e2e e nela cria os arquivos. new file login.cy.js e cadastro_usuario.cy.js
+ou os arquivos correspondente ao seu projeto.
+7 - depois colocou a baseUrl no cypress.config.js
+
+const { defineConfig } = require("cypress");
+
+module.exports = defineConfig({
+  e2e: {
+    baseUrl: "http://automationpratice.com.br",
+    defaultCommandTimeout: 5000,
+    setupNodeEvents(on, config) {
+      // implement node event listeners here
+    },
+  },
+});
+
+8 - npm install @faker-js/faker --save-dev
+
+
+/// <reference types="cypress" />
+
+import commun_page from '../support/pages/commum_page'
+import cadastro_page from '../support/pages/cadastro_usuario_page'
+
+import { faker } from '@faker-js/faker'
+
+describe('Cadastro de Usuario', () =>{
+ 
+ beforeEach('Acessar cadastro de usuário', () =>{
+     commun_page.acessarCadastroUsuario()
+
+ })
+ it('Campo Nome vazio',() =>{
+   cadastro_page.clicarCadastrar()   
+   cadastro_page.validarMensagemErro('O campo nome deve ser prenchido')
+  
+ } )
+it.only('Campo e-mail vazio',() =>{
+
+   cadastro_page.preencherNome('Eduardo')   
+   cadastro_page.validarMensagemErro('O campo e-mail deve ser prenchido corretamente')
+
+ } )
+
+it('Campo e-mail inválido',() =>{
+  
+ } )
+
+it('Campo Senha vazio',() =>{
+  
+ } )
+
+it('Campo Senha inválido',() =>{
+  
+ } )
+
+ it('Cadastro com sucesso',() =>{
+  
+ } )
+
+})
+
+
+dai segue o projeto.
+
+----------------BDD-----------------------05/11/2026  
+
+Behaviour Driven Development BDD
+
+Desenvolvimento guiado a comportamento.
+
+
+BDD: É a metodologia utilizada por todo o time.
+
+Gherkin: Formato da escrita dos cenários (dado, quando e então)
+
+Cucumber: Framework utilizado na automação para interpretar o gherkin e transformar em métodos.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
